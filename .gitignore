@@ -1,0 +1,12 @@
+target/
+.maven/
+.env
+.env.*
+!.env.example
+railsync-startup.log
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/.env
+frontend/.env.local
+load/results/

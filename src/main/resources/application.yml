@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: railsync
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/railsync}
+    username: ${SPRING_DATASOURCE_USERNAME:railsync}
+    password: ${SPRING_DATASOURCE_PASSWORD:railsync}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      group-id: railsync
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      missing-topics-fatal: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+railsync:
+  booking:
+    hold-duration: ${RAILSYNC_HOLD_DURATION:PT10M}
+    expiry-sweep-interval: ${RAILSYNC_EXPIRY_SWEEP_INTERVAL:30000}
+  security:
+    demo-username: ${RAILSYNC_DEMO_USERNAME:demo@railsync.local}
+    demo-password: ${RAILSYNC_DEMO_PASSWORD:railsync-demo}
+    admin-username: ${RAILSYNC_ADMIN_USERNAME:}
+    admin-password: ${RAILSYNC_ADMIN_PASSWORD:}
+    jwt-secret: ${RAILSYNC_JWT_SECRET:railsync-local-secret-key-change-before-deploy-2026}
+    token-lifetime: ${RAILSYNC_TOKEN_LIFETIME:PT1H}
+  events:
+    enabled: ${RAILSYNC_EVENTS_ENABLED:true}
+    outbox-interval: ${RAILSYNC_OUTBOX_INTERVAL:1000}
+    topic: ${RAILSYNC_EVENTS_TOPIC:railsync.events}
+  availability:
+    redis-listener: ${RAILSYNC_REDIS_LISTENER_ENABLED:true}
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+logging:
+  level:
+    com.railsync: INFO
